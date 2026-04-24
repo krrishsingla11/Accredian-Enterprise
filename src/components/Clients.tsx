@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 // Real SVG logos for enterprise clients
-const ClientLogos: Record<string, () => JSX.Element> = {
+const ClientLogos: Record<string, () => React.ReactElement> = {
   Amazon: () => (
     <svg viewBox="0 0 603 181" className="h-6 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M336.8 141.7c-33 24.4-80.9 37.4-122.1 37.4-57.8 0-109.8-21.4-149.2-57 -3.1-2.8-.3-6.6 3.4-4.4 42.5 24.7 95 39.5 149.3 39.5 36.6 0 76.8-7.6 113.8-23.3 5.6-2.4 10.3 3.6 4.8 7.8z" fill="#FF9900"/>
