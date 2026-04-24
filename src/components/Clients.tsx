@@ -138,35 +138,63 @@ export default function Clients() {
     return () => observer.disconnect();
   }, []);
 
+  // Duplicate for seamless loop
   const loopClients = [...clientNames, ...clientNames];
 
   return (
     <section id="clients" ref={sectionRef} className="py-20 bg-slate-50 overflow-hidden border-y border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`text-center mb-12 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <p className="text-sm font-semibold tracking-widest uppercase text-blue-600 mb-3">Trusted Partners</p>
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">Powering growth at top companies</h2>
-          <p className="text-lg text-slate-500 max-w-2xl mx-auto">Partnered with industry leaders and high-growth startups across India</p>
+        {/* Header */}
+        <div
+          className={`text-center mb-12 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <p className="text-sm font-semibold tracking-widest uppercase text-blue-600 mb-3">
+            Trusted Partners
+          </p>
+          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+            Powering growth at top companies
+          </h2>
+          <p className="text-lg text-slate-500 max-w-2xl mx-auto">
+            Partnered with industry leaders and high-growth startups across India
+          </p>
         </div>
       </div>
 
+      {/* Scrolling marquee */}
       <div className="relative overflow-hidden">
+        {/* Left fade */}
         <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+        {/* Right fade */}
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
+
         <div className="flex gap-8 w-max animate-marquee">
           {loopClients.map((name, i) => {
             const LogoComponent = ClientLogos[name];
             return (
-              <div key={i} className="flex-shrink-0 flex items-center justify-center px-8 py-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all duration-300 h-[72px] min-w-[160px]">
-                {LogoComponent ? <LogoComponent /> : <span className="font-bold text-slate-700 text-lg">{name}</span>}
+              <div
+                key={i}
+                className="flex-shrink-0 flex items-center justify-center px-8 py-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all duration-300 h-[72px] min-w-[160px]"
+              >
+                {LogoComponent ? (
+                  <LogoComponent />
+                ) : (
+                  <span className="font-bold text-slate-700 text-lg">{name}</span>
+                )}
               </div>
             );
           })}
         </div>
       </div>
 
+      {/* Stats below */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`mt-16 grid grid-cols-1 md:grid-cols-3 gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-700 delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+        <div
+          className={`mt-16 grid grid-cols-1 md:grid-cols-3 gap-0 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-700 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           {[
             { label: "Industries Covered", value: "15+", desc: "From tech to healthcare to BFSI" },
             { label: "Cities Across India", value: "30+", desc: "Pan-India enterprise reach" },
@@ -180,6 +208,8 @@ export default function Clients() {
           ))}
         </div>
       </div>
+
+
     </section>
   );
 }
